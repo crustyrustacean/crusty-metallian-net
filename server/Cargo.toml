@@ -1,6 +1,6 @@
 [package]
 name = "server"
-version = "0.3.5"
+version = "0.3.6"
 edition = "2024"
 authors = ["Jeffery D. Mitchell", "<crusty.rustacean@gmail.com>"]
 description = "The server powering crusty-metallian.net"
@@ -15,7 +15,7 @@ path = "src/bin/main.rs"
 
 [dependencies]
 actix-cors = "0.7"
-actix-files = "0.7.5"
+actix-files = "0.7"
 actix-identity = "0.10"
 actix-multipart = { version = "0.8", features = ["tempfile"] }
 actix-session = { version = "0.12", features = ["cookie-session"] }
@@ -26,11 +26,11 @@ async-trait = "0.1"
 bytes = "1"
 confik = "0.15.14"
 datastar = { version = "0.4.3", features = ["actix-web"] }
-heic = "0.1"
+heic = { version = "0.2", features = ["backend-rust"] }
 image = { version = "0.25", default-features = false, features = ["jpeg"] }
 jiff = { version = "1", features = ["serde"] }
 kamadak-exif = "0.6"
-opendal = { version = "0.59", features = ["services-s3", "services-fs"] }
+opendal = { version = "0.60", features = ["services-s3", "services-fs"] }
 reqwest = { version = "0.13", features = ["json"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
