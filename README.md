@@ -78,7 +78,7 @@ The generated site is written to `dist/` and verified by `just site-verify`. To 
 * **Stack:** Rust (edition 2024) using `actix-web`, `actix-files`, `tera`, `datastar`, `confik`, and structured logging via `tracing` + `tracing-bunyan-formatter`.
 * **Routes:**
   * **Public HTML:** `GET /galleries`, `GET /g/{slug}`, `GET /login`, `POST /login`, `GET /logout`.
-  * **Admin HTML (cookie-session auth):** `GET /` (control panel), `GET /stats` (rotation form & log), `GET /gallery` (manage photos), `GET`/`POST /upload` (HEIC→JPEG upload with EXIF extraction), `GET /gallery/{id}/edit`, `PUT /gallery/{id}`, `GET /gallery/{id}/cancel`, `DELETE /gallery/{id}`.
+  * **Admin HTML (cookie-session auth):** `GET /` (control panel), `GET /stats` (rotation form & log), `GET /gallery` (manage photos), `GET`/`POST /upload` (JPEG upload with EXIF extraction), `GET /gallery/{id}/edit`, `PUT /gallery/{id}`, `GET /gallery/{id}/cancel`, `DELETE /gallery/{id}`.
   * **API (`/api/v1`):** `GET /health_check`, `GET`/`POST /rotation`, `GET /stats`, `GET /galleries`, `POST /photos`, `GET`/`PUT`/`DELETE /photos/{id}`, `GET /photos/{id}/image`.
   * `GET /static/*` — Serves static assets from `server/static/` without directory listing (missing assets return a non-HTML `404`).
   * Fallback — Unknown routes render the HTML `404` error page (`templates/error.html`).

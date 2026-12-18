@@ -58,7 +58,7 @@ mod tests {
     #[test]
     fn parse_exif_extracts_known_tags_from_fixture() {
         // Arrange — bake the fixture image into the binary at compile time.
-        let raw_bytes = include_bytes!("../tests/fixtures/IMG_2215.HEIC");
+        let raw_bytes = include_bytes!("../tests/fixtures/IMG_2215.jpg");
         let bytes = Bytes::copy_from_slice(raw_bytes);
 
         // Act — the same pipeline the create handler now runs.

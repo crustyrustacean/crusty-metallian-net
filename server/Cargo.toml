@@ -1,6 +1,6 @@
 [package]
 name = "server"
-version = "0.3.6"
+version = "0.3.7"
 edition = "2024"
 authors = ["Jeffery D. Mitchell", "<crusty.rustacean@gmail.com>"]
 description = "The server powering crusty-metallian.net"
@@ -26,8 +26,7 @@ async-trait = "0.1"
 bytes = "1"
 confik = "0.15.14"
 datastar = { version = "0.4.3", features = ["actix-web"] }
-heic = { version = "0.2", features = ["backend-rust"] }
-image = { version = "0.25", default-features = false, features = ["jpeg"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 jiff = { version = "1", features = ["serde"] }
 kamadak-exif = "0.6"
 opendal = { version = "0.60", features = ["services-s3", "services-fs"] }

@@ -5,8 +5,8 @@ use reqwest::StatusCode;
 use reqwest::multipart::{Form, Part};
 use uuid::Uuid;
 
-fn heic_fixture() -> &'static [u8] {
-    include_bytes!("../fixtures/IMG_2215.HEIC")
+fn jpeg_fixture() -> &'static [u8] {
+    include_bytes!("../fixtures/IMG_2215.jpg")
 }
 
 #[tokio::test]
@@ -56,14 +56,14 @@ async fn login_with_bad_credentials_redirects_to_login_error_and_logout_clears_s
 async fn photo_upload_public_gallery_inline_edit_and_delete_round_trip() {
     let app = spawn_app().await;
 
-    // 1. Upload via API with HEIC fixture.
+    // 1. Upload via API with JPEG fixture.
     let form = Form::new()
         .text("band", "Iron Maiden")
         .text("tour", "Future Past Tour")
         .text("venue", "Rogers Arena")
         .part(
             "file",
-            Part::bytes(heic_fixture().to_vec()).file_name("IMG_2215.HEIC"),
+            Part::bytes(jpeg_fixture().to_vec()).file_name("IMG_2215.jpg"),
         );
 
     let create = app
@@ -169,7 +169,7 @@ async fn photo_upload_public_gallery_inline_edit_and_delete_round_trip() {
 async fn jpeg_photo_upload_succeeds_and_invalid_image_returns_400() {
     let app = spawn_app().await;
 
-    let jpeg_bytes = server::conversion::convert_heic_to_jpeg(heic_fixture()).unwrap();
+    let jpeg_bytes = jpeg_fixture().to_vec();
 
     // 1. Upload a valid JPEG.
     let form = Form::new()
